@@ -22,6 +22,7 @@ import Courmetaux from './pages/coursmetaux';
 import LayouAqueuse from "./layoutAqueuse";
 import ChapitreAqueuse from "./pages/chpAqueuse";
 import QuizAqueuse from "./pages/pagequizAqueuse";
+import CoursAqueuse from "./pages/coursAqueuese";
 // layout carbure
 import LayoutCarbure from "./layoutcarbure";
 import Chapitrecarbure from "./pages/chapitreHydro";
@@ -43,6 +44,7 @@ import ProfilUser  from "./pages/profile";
 import Ajouternotes from "./pages/ajoutnotes";
 import ListeNoyes from "./pages/mesnotes";
 import Courstotal from "./pages/courscomplet"
+import FromPdf from "./pages/formajoutcourspdf";
 
 function App() {
   return (
@@ -75,8 +77,9 @@ function App() {
 <Route path="/chapitreAqueuse" element={<LayouAqueuse />}>
   <Route index element={<ChapitreAqueuse />} />
    <Route path="quizAqueuse" element={<QuizAqueuse />} />
+     <Route path="coursaqueuse" element={<CoursAqueuse />} />
   {/* <Route path="exeperiencemetuax" element={<Expmetaux />} /> */}
-  {/* <Route path="coursacidebase" element={<CoursAciddebase />} /> */}
+
 </Route>
 {/* pour hydrocarbure */}
 
@@ -98,7 +101,8 @@ function App() {
         <Route path="/profil" element={<ProfilUser />} />
          <Route path="/ajoutnotes" element={<Ajouternotes />} />
       <Route path="/voirsnotes" element={<ListeNoyes />} />
-       <Route path="/cours" element={<Courstotal />} />
+       <Route path="/coursform" element={<FromPdf />} />
+    
       </Routes>
     </Router>
   );

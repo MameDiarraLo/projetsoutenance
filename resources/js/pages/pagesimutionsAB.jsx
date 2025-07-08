@@ -12,7 +12,7 @@ export default function PageExperiences() {
     {
       id: 1,
       title: "Acide Base",
-      thumbnail: "/images/logo.png",
+      thumbnail: "/images/p33.png",
       path: "/unitysimulation",
       status: "available",
       rating: 4.8,

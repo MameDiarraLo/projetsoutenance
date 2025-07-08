@@ -60,5 +60,10 @@ class Utilisateur extends Authenticatable implements JWTSubject
     return $this->hasMany(Note::class, 'utilisateur_id');
 }
 
+public function coursPdf()
+{
+    return $this->hasMany(CoursPdf::class, 'utilisateur_id');
+}
+
 
 }

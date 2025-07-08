@@ -108,9 +108,9 @@ import { Link } from "react-router-dom"
 
 const navItems = [
   { title: "Résumé", icon: <FlaskConical size={24} />, path: "/chapitreAqueuse" },
-  { title: "Expérience interactive", icon: <Target size={24} />, path: "/chapitreacidebase/experience" },
+  { title: "Expérience interactive", icon: <Target size={24} />, path: "/chapitreAqueuse/experience" },
   { title: "Quiz", icon: <Brain size={24} />, path: "/chapitreAqueuse/quizAqueuse" },
-  { title: "Exercices", icon: <BookOpen size={24} />, path: "/chapitreacidebase/coursacidebase" },
+  { title: "Exercices", icon: <BookOpen size={24} />, path: "/chapitreAqueuse/coursaqueuse" },
   { title: "Paramètres", icon: <Settings size={24} />, path: "/parametres" },
 ]
 

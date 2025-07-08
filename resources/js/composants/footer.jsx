@@ -12,10 +12,10 @@ export default function Footer() {
 
         {/* Navigation */}
         <nav className="flex space-x-6 mb-4 md:mb-0">
-          <a href="#" className="hover:text-white transition">Accueil</a>
-          <a href="#" className="hover:text-white transition">À propos</a>
-          <a href="#" className="hover:text-white transition">Contact</a>
-          <a href="#" className="hover:text-white transition">FAQ</a>
+        <a href="/" className="hover:text-gray-200 transition">Accueil</a>
+        <a href="/apropos" className="hover:text-gray-200 transition">À propos</a>
+        <a href="/contact" className="hover:text-gray-200 transition">Contact</a>
+        <a href="/simulations" className="hover:text-gray-200 transition">Simulations</a>
         </nav>
 
         {/* Réseaux sociaux */}

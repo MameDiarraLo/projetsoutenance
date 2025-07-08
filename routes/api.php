@@ -8,6 +8,7 @@ use App\Http\Controllers\Favori;
 use App\Http\Controllers\FavoriController;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Utilisateur;
+use App\Http\Controllers\CoursTelechargementController;
 
 
 Route::post('/simulations', [ UtilisateurController::class, 'store']);
@@ -31,3 +32,13 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/mes-notes', [UtilisateurController::class, 'mesNotes']); // Voir ses propres notes
 });
 
+Route::middleware('auth:api')->group(function () {
+    Route::post('/courspdf', [CoursTelechargementController::class, 'store']);
+});
+
+// Route::middleware('auth:api')->get('/lescourspdf', [CoursTelechargementController::class, 'index']);
+// Test temporaire : sans middleware auth:api
+
+Route::get('/lescourspdf', [CoursTelechargementController::class, 'index']);
+
+Route::middleware('auth:api')->post('/telecharger/{id}', [CoursTelechargementController::class, 'enregistrer']);

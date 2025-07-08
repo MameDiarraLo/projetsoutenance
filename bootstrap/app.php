@@ -12,10 +12,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
 
-   ->withMiddleware(function (Middleware $middleware): void {
-    // Middleware global (web/api)
-   $middleware->prependToGroup('api', \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class);
+//    ->withMiddleware(function (Middleware $middleware): void {
+//     // Middleware global (web/api)
+//    $middleware->prependToGroup('api', \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class);
+// })
+->withMiddleware(function (Middleware $middleware): void {
+    $middleware->prependToGroup('api', \App\Http\Middleware\ApiAuthenticate::class);
 })
+
 
 
 
