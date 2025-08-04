@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mon Application Laravel + React</title>
-
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+    <link rel="shortcut icon"  href="{{ asset('FavChimLab.jpg') }}" />
 </head>
 <body class="bg-gray-100 text-gray-800">
 

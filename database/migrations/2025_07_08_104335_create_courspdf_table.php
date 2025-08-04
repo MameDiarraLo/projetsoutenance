@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('courspdf', function (Blueprint $table) {
             $table->id();
-              $table->string('matiere');
+              // $table->string('matiere');
             $table->string('chemin');  // chemin relatif vers le fichier, ex: fichiers/nom.pdf
             $table->string('nom');     // nom affiché du cour
               $table->foreignId('utilisateur_id')->nullable()->constrained('utilisateurs')->onDelete('cascade');

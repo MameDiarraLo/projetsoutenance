@@ -1,5 +1,5 @@
 import React from "react";
-
+import { ArrowLeft } from "phosphor-react";
 export default function ExercicesMetaux() {
   const exercices = [
     {
@@ -63,7 +63,17 @@ Réponse attendue : m = 3,22 g`
   ];
 
   return (
+    
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 px-4 py-10">
+      <div className="max-w-7xl mx-auto px-6 pt-6">
+        <button
+          onClick={() => window.history.back()}
+          className="p-3 bg-white text-gray-700 rounded-full shadow-lg hover:shadow-xl hover:text-cyan-600 hover:bg-cyan-50 transition-all duration-300 transform hover:scale-110 border border-gray-200"
+          aria-label="Retour"
+        >
+          <ArrowLeft size={24} />
+        </button>
+      </div>
       <h1 className="text-4xl font-bold text-center text-blue-800 mb-10">
         Exercices sur les Métaux Usuels 🔬
       </h1>

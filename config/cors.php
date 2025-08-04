@@ -7,7 +7,7 @@ return [
     | Chemins qui doivent supporter CORS
     |--------------------------------------------------------------------------
     */
-    'paths' => ['*', 'sanctum/csrf-cookie','login','register'],
+    // 'paths' => ['*', 'sanctum/csrf-cookie','login','register'],
 
     /*
     |--------------------------------------------------------------------------
@@ -21,7 +21,9 @@ return [
     | Origines autorisées (le domaine de ton frontend)
     |--------------------------------------------------------------------------
     */
-    'allowed_origins' => ['http://localhost:5173'],
+    // 'allowed_origins' => ['http://localhost:5173'],
+    'allowed_origins' => ['http://localhost:5173', 'http://127.0.0.1:8000'],
+
   // 'allowed_origins' => ['http://localhost:8000'], // ou l'URL de ton frontend React si séparé
 // ou si React est intégré au même domaine (ex: localhost:8000), tu peux mettre ['http://localhost:8000']
 

@@ -26,11 +26,7 @@ const navItems = [
     icon: <BookOpen size={24} />,
     path: "/chapitreMetaux/courmetaux",
   },
-  {
-    title: "Paramètres",
-    icon: <Settings size={24} />,
-    path: "/parametres",
-  },
+
 ]
 
 export default function ChapitreMetaux() {
@@ -69,9 +65,9 @@ export default function ChapitreMetaux() {
             <h1 className="text-6xl font-extrabold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent mb-6 drop-shadow-lg">
               Propriétés Chimiques des Métaux Usuels
             </h1>
-            <p className="text-xl text-yellow-700 max-w-4xl mx-auto leading-relaxed">
-              Chapitre 3 - Chimie des matériaux
-            </p>
+            {/* <p className="text-xl text-yellow-700 max-w-4xl mx-auto leading-relaxed">
+              Chapitre  - propriétés chimique  des mataux usuels
+            </p> */}
           </header>
 
           {/* Introduction */}
@@ -186,17 +182,16 @@ export default function ChapitreMetaux() {
               {["Zinc (Zn)", "Fer (Fe)", "Plomb (Pb)", "Cuivre (Cu)", "Argent (Ag)"].map((metal, index) => (
                 <div
                   key={metal}
-                  className={`flex items-center justify-center p-4 rounded-xl border-2 font-semibold text-lg transition-all duration-300 hover:scale-105 ${
-                    index === 0
-                      ? "bg-red-50 border-red-300 text-red-700"
-                      : index === 1
-                        ? "bg-orange-50 border-orange-300 text-orange-700"
-                        : index === 2
-                          ? "bg-yellow-50 border-yellow-300 text-yellow-700"
-                          : index === 3
-                            ? "bg-green-50 border-green-300 text-green-700"
-                            : "bg-blue-50 border-blue-300 text-blue-700"
-                  }`}
+                  className={`flex items-center justify-center p-4 rounded-xl border-2 font-semibold text-lg transition-all duration-300 hover:scale-105 ${index === 0
+                    ? "bg-red-50 border-red-300 text-red-700"
+                    : index === 1
+                      ? "bg-orange-50 border-orange-300 text-orange-700"
+                      : index === 2
+                        ? "bg-yellow-50 border-yellow-300 text-yellow-700"
+                        : index === 3
+                          ? "bg-green-50 border-green-300 text-green-700"
+                          : "bg-blue-50 border-blue-300 text-blue-700"
+                    }`}
                 >
                   {metal}
                 </div>

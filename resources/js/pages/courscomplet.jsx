@@ -1,101 +1,5 @@
 
 
-// import React, { useEffect, useState } from "react";
-// import { Download } from "lucide-react"; // si tu utilises Lucide, sinon remplace par Unicode
-
-// export default function ListeCours() {
-//   const [cours, setCours] = useState([]);
-//   const [loading, setLoading] = useState(true);
-//   const [erreur, setErreur] = useState(null);
-
-//   useEffect(() => {
-//     const fetchCours = async () => {
-//       try {
-//         const token = localStorage.getItem("token");
-
-//         const response = await fetch("/api/lescourspdf", {
-//           headers: {
-//             Authorization: `Bearer ${token}`,
-//           },
-//         });
-
-//         if (!response.ok) {
-//           throw new Error("Erreur lors du chargement des cours");
-//         }
-
-//         const data = await response.json();
-//         setCours(data.cours);
-//       } catch (err) {
-//         setErreur(err.message);
-//       } finally {
-//         setLoading(false);
-//       }
-//     };
-
-//     fetchCours();
-//   }, []);
-
-//   if (loading) return <div className="text-center py-10 text-lg">⏳ Chargement des cours...</div>;
-//   if (erreur) return <div className="text-center text-red-600 py-10">{erreur}</div>;
-//   if (cours.length === 0) return <div className="text-center py-10">Aucun cours disponible.</div>;
-
-//   return (
-//     <div className="max-w-5xl mx-auto px-6 py-10">
-     
-//       <div className="grid md:grid-cols-2 gap-6">
-//         {cours.map((coursItem) => (
-//           <div
-//             key={coursItem.id}
-//             className="bg-white border border-gray-200 rounded-2xl shadow hover:shadow-lg transition-all duration-200 p-6 flex items-center justify-between"
-//           >
-//             <div>
-//               <h3 className="text-xl font-bold text-gray-800">{coursItem.nom}</h3>
-//               <span className="inline-block mt-1 text-sm text-white bg-gradient-to-r from-blue-500 to-teal-500 px-3 py-1 rounded-full shadow">
-//                 {coursItem.matiere}
-//               </span>
-//             </div>
-
-//             {/* <a
-//               href={coursItem.url}
-//               target="_blank"
-//               rel="noopener noreferrer"
-//               title="Télécharger"
-//               className="ml-4 p-2 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-700 transition-all"
-//             >
-//               <Download className="w-6 h-6" />
-//             </a> */}
-//             <a
-//   href={coursItem.url}
-//   target="_blank"
-//   rel="noopener noreferrer"
-//   onClick={async () => {
-//     const token = localStorage.getItem("token");
-//     try {
-//       await fetch(`/api/telecharger/${coursItem.id}`, {
-//         method: "POST",
-//         headers: {
-//           "Content-Type": "application/json",
-//           Authorization: `Bearer ${token}`,
-//         },
-//       });
-//     } catch (err) {
-//       console.error("Erreur enregistrement téléchargement :", err);
-//     }
-//   }}
-//   className="text-blue-600 hover:text-blue-800"
-//   title={`Télécharger ${coursItem.nom}`}
-//   style={{ fontSize: "1.5rem", textDecoration: "none" }}
-// >
-//   &#x2193;
-// </a>
-
-//           </div>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }
-
 "use client"
 
 import { useEffect, useState } from "react"
@@ -170,9 +74,7 @@ export default function ListeCours() {
       <div className="max-w-7xl mx-auto px-6 py-12">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-4">
-            Mes Cours
-          </h1>
+        
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">Découvrez et téléchargez vos cours disponibles</p>
           <div className="mt-6 h-1 w-24 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto rounded-full"></div>
         </div>
@@ -240,11 +142,7 @@ export default function ListeCours() {
         </div>
 
         {/* Footer info */}
-        <div className="text-center mt-16">
-          <p className="text-slate-500 text-sm">
-            {cours.length} cours disponible{cours.length > 1 ? "s" : ""}
-          </p>
-        </div>
+      
       </div>
 
       <style jsx>{`

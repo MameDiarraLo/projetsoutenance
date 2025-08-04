@@ -5,6 +5,7 @@
 import { Link } from "react-router-dom"
 import { FlaskConical, Target, Brain, BookOpen, Settings, ArrowLeft } from "lucide-react"
 
+
 const navItems = [
   {
     title: "Résumé",
@@ -14,7 +15,7 @@ const navItems = [
   {
     title: "Expérience interactive",
     icon: <Target size={24} />,
-    path: "/chapitrecarbure/experienceHydro",
+    path: "/chapitrecarbure/experiencehydorcabure",
   },
   {
     title: "Quiz",
@@ -26,11 +27,7 @@ const navItems = [
     icon: <BookOpen size={24} />,
     path: "/chapitrecarbure/courscarbure",
   },
-  {
-    title: "Paramètres",
-    icon: <Settings size={24} />,
-    path: "/parametres",
-  },
+
 ]
 
 export default function ChapitreHydrocarbures() {
@@ -67,7 +64,7 @@ export default function ChapitreHydrocarbures() {
               Les Hydrocarbures
             </h1>
             <p className="text-xl text-cyan-700 max-w-4xl mx-auto leading-relaxed">
-              Chapitre 4 - Chimie organique
+              Chapitre - Chimie organique
             </p>
           </header>
 

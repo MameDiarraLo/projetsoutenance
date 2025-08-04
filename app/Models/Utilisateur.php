@@ -7,11 +7,13 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use App\Models\Note;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 
 class Utilisateur extends Authenticatable implements JWTSubject
 {
-    use HasFactory, Notifiable;
+      use HasFactory, Notifiable, SoftDeletes;
 
     protected $table = 'utilisateurs';
 
@@ -64,6 +66,12 @@ public function coursPdf()
 {
     return $this->hasMany(CoursPdf::class, 'utilisateur_id');
 }
+
+public function commentaires()
+{
+    return $this->hasMany(Commentaire::class, 'utilisateur_id');
+}
+
 
 
 }

@@ -6,15 +6,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes; // <-- Ajoute ceci
+
 
 class CoursPdf extends Model
 {
+     use HasFactory, SoftDeletes; 
     use HasFactory;
 
     protected $table = 'courspdf';
 
     protected $fillable = [
-        'matiere',
+        // 'matiere',
         'chemin',
         'nom',
         'utilisateur_id',

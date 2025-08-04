@@ -1,35 +1,23 @@
 
 
 "use client"
+import { ArrowLeft } from "phosphor-react";
 
 export default function ExercicesHydrocarbures() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-100">
-      {/* Header Section */}
-      {/* <div className="bg-gradient-to-r from-orange-600 to-amber-600 text-white py-12 px-6 shadow-lg">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-4">
-            <span className="text-2xl">🧪</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Exercices - Les Hydrocarbures</h1>
-          <p className="text-orange-100 text-lg max-w-2xl mx-auto">
-            Testez vos connaissances sur les hydrocarbures avec ces exercices pratiques
-          </p>
-        </div>
-      </div> */}
-      <div className="bg-gradient-to-r from-blue-500 to-purple-400 text-white py-12 px-6 shadow-lg">
-  <div className="max-w-4xl mx-auto text-center">
-    <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-4">
-      <span className="text-2xl">🧪</span>
-    </div>
-    <h1 className="text-4xl md:text-5xl font-bold mb-4">Exercices - Les Hydrocarbures</h1>
-    <p className="text-blue-100 text-lg max-w-2xl mx-auto">
-      Testez vos connaissances sur les hydrocarbures avec ces exercices pratiques
-    </p>
-  </div>
-</div>
-
-
+    
+    
+    // <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-100">
+<div className="min-h-screen bg-white">
+   <div className="max-w-7xl mx-auto px-6 pt-6">
+        <button
+          onClick={() => window.history.back()}
+          className="p-3 bg-white text-gray-700 rounded-full shadow-lg hover:shadow-xl hover:text-cyan-600 hover:bg-cyan-50 transition-all duration-300 transform hover:scale-110 border border-gray-200"
+          aria-label="Retour"
+        >
+          <ArrowLeft size={24} />
+        </button>
+      </div>
       <div className="max-w-4xl mx-auto px-6 py-10 space-y-8">
         {/* Exercice 1 */}
         <div className="bg-white rounded-2xl shadow-lg border border-orange-100 overflow-hidden">

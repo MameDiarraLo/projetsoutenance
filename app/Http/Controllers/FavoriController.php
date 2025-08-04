@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Favori;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\DB;
 class FavoriController extends Controller
 {
     public function toggle(Request $request)
@@ -50,5 +50,33 @@ class FavoriController extends Controller
     $favoris = Favori::where('utilisateur_id', $user->id)->get();
     return response()->json($favoris);
 }
+
+    public function getFavorisStats()
+    {
+        $stats = [
+            [
+                'nom' => 'Acide-Base',
+                'nombre' => DB::table('mesfavoris')->where('chemin', '/unitysimulation')->count(),
+            ],
+            [
+                'nom' => 'Métaux usuels',
+                'nombre' => DB::table('mesfavoris')->where('chemin', '/simulmetaux')->count(),
+            ],
+            [
+                'nom' => 'Hydrocarbures',
+                'nombre' => DB::table('mesfavoris')->where('chemin', '/chapitrecarbure/experiencehydorcabure')->count(),
+            ],
+            [
+                'nom' => 'Solution aqueuse',
+                'nombre' => DB::table('mesfavoris')->where('chemin', '/chapitreAqueuse/simulsolution')->count(),
+            ],
+        ];
+
+        // Trier du plus petit au plus grand
+        usort($stats, fn($a, $b) => $a['nombre'] <=> $b['nombre']);
+
+        return response()->json($stats);
+    }
+
 
 }

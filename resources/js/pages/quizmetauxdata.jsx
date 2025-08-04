@@ -41,15 +41,15 @@ export const quizMeatauxusuel = {
       correctOptionId: "c",
     },
     {
-  id: 5,
-  question: "Quel métal a une couleur rougeâtre ?",
-  options: [
-    { id: "a", text: "Aluminium" },
-    { id: "b", text: "Fer" },
-    { id: "c", text: "Cuivre" },
-    { id: "d", text: "Zinc" },
-  ],
-  correctOptionId: "c",
+      id: 5,
+      question: "Quel métal a une couleur rougeâtre ?",
+      options: [
+        { id: "a", text: "Aluminium" },
+        { id: "b", text: "Fer" },
+        { id: "c", text: "Cuivre" },
+        { id: "d", text: "Zinc" },
+      ],
+      correctOptionId: "c",
     },
     {
       id: 6,
@@ -68,20 +68,20 @@ export const quizMeatauxusuel = {
         { id: "a", text: "Fer" },
         { id: "b", text: "Cuivre" },
         { id: "c", text: "Zinc" },
-       
+
       ],
       correctOptionId: "b",
     },
     {
       id: 8,
       question: "Quel métal est utilisé pour fabriquer du papier aluminium ?",
-  options: [
-    { id: "a", text: "Fer" },
-    { id: "b", text: "Or" },
-    { id: "c", text: "Aluminium" },
-    { id: "d", text: "Cuivre" },
-  ],
-  correctOptionId: "c",
+      options: [
+        { id: "a", text: "Fer" },
+        { id: "b", text: "Or" },
+        { id: "c", text: "Aluminium" },
+        { id: "d", text: "Cuivre" },
+      ],
+      correctOptionId: "c",
     },
     {
       id: 9,
@@ -101,7 +101,7 @@ export const quizMeatauxusuel = {
         { id: "a", text: "Pb" },
         { id: "b", text: "P" },
         { id: "c", text: "Pl" },
-       
+
       ],
       correctOptionId: "a",
     },
@@ -115,7 +115,7 @@ export const quizMeatauxusuel = {
         { id: "a", text: "Du vert-de-gris" },
         { id: "b", text: "De la rouille" },
         { id: "c", text: "De l’alumine" },
-       
+
       ],
       correctOptionId: "c",
     },
@@ -125,7 +125,7 @@ export const quizMeatauxusuel = {
       options: [
         { id: "a", text: "Lisse et brillante" },
         { id: "b", text: "Terne" },
-    
+
         { id: "d", text: "Incolore" },
       ],
       correctOptionId: "b",
@@ -148,7 +148,7 @@ export const quizMeatauxusuel = {
         { id: "a", text: "De l’oxygène" },
         { id: "b", text: "De la vapeur d’eau" },
         { id: "c", text: "Du dihydrogène" },
-      
+
       ],
       correctOptionId: "c",
     },
@@ -158,7 +158,7 @@ export const quizMeatauxusuel = {
       options: [
         { id: "a", text: "Fe⁰" },
         { id: "b", text: "Fe²⁺" },
-   
+
         { id: "d", text: "Fe⁴⁺" },
       ],
       correctOptionId: "b",
@@ -170,7 +170,7 @@ export const quizMeatauxusuel = {
         { id: "a", text: "Rouille" },
         { id: "b", text: "Alumine" },
         { id: "c", text: "Vert-de-gris" },
-    
+
       ],
       correctOptionId: "c",
     },
@@ -180,7 +180,7 @@ export const quizMeatauxusuel = {
       options: [
         { id: "a", text: "Rouge" },
         { id: "b", text: "Blanc" },
-      
+
         { id: "d", text: "Jaune" },
       ],
       correctOptionId: "b",
@@ -189,7 +189,7 @@ export const quizMeatauxusuel = {
       id: 8,
       question: "Quelle propriété permet d’identifier un métal usuel ?",
       options: [
-     
+
         { id: "b", text: "Il a une température de fusion élevée" },
         { id: "c", text: "Il conduit la chaleur" },
         { id: "d", text: "Il est inflammable" },
@@ -203,7 +203,7 @@ export const quizMeatauxusuel = {
         { id: "a", text: "L’acide sulfurique" },
         { id: "b", text: "L’humidité de l’air" },
         { id: "c", text: "L’acide nitrique" },
-      
+
       ],
       correctOptionId: "b",
     },
@@ -214,7 +214,7 @@ export const quizMeatauxusuel = {
         { id: "a", text: "Minium" },
         { id: "b", text: "Alumine" },
         { id: "c", text: "Massicot" },
-    
+
       ],
       correctOptionId: "c",
     },
@@ -248,7 +248,7 @@ export const quizMeatauxusuel = {
         { id: "a", text: "Zn₂O" },
         { id: "b", text: "ZnCO₃" },
         { id: "c", text: "ZnO" },
-      
+
       ],
       correctOptionId: "c",
     },
@@ -295,7 +295,7 @@ export const quizMeatauxusuel = {
     {
       id: 8,
       question: "La galvanisation est utilisée pour :",
-      options: [,
+      options: [
         { id: "b", text: "Colorer les métaux" },
         { id: "c", text: "Protéger les métaux" },
         { id: "d", text: "Dissoudre les métaux" },

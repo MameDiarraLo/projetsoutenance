@@ -245,7 +245,7 @@ const navItems = [
   { title: "Expérience interactive", icon: "🎯", path: "/chapitreacidebase/experience" },
   { title: "Quiz", icon: "🧠", path: "/chapitreacidebase/quiz" },
   { title: "Exercices", icon: "📖", path: "/chapitreacidebase/coursacidebase" },
-  { title: "Paramètres", icon: "⚙️", path: "/parametres" },
+ 
 ]
 
 export default function ChapitreAcideBase() {

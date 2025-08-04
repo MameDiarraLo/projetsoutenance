@@ -1,68 +1,24 @@
-// import { useEffect, useState } from "react";
-
-// export default function ListeNotes({ refresh }) {
-//   const [notes, setNotes] = useState([]);
-//   const token = localStorage.getItem("token");
-
-//   const fetchNotes = async () => {
-//     try {
-//       const response = await fetch("http://127.0.0.1:8000/api/mes-notes", {
-//         headers: {
-//           Authorization: `Bearer ${token}`,
-//         },
-//       });
-
-//       const data = await response.json();
-
-//       if (response.ok) {
-//         setNotes(data);
-//       } else {
-//         alert("Erreur lors du chargement des notes");
-//       }
-//     } catch (error) {
-//       alert("Erreur réseau : " + error.message);
-//     }
-//   };
-
-//   useEffect(() => {
-//     fetchNotes();
-//   }, [refresh]); // recharge la liste à chaque changement de refresh
-
-//   return (
-//     <div className="mt-4">
-//       <h2 className="text-xl font-bold mb-2">Mes Notes</h2>
-//       {notes.length === 0 ? (
-//         <p>Aucune note pour le moment.</p>
-//       ) : (
-//         <ul className="space-y-3">
-//           {notes.map((note) => (
-//             <li key={note.id} className="p-3 border rounded shadow">
-//               <h3 className="font-semibold">{note.titre}</h3>
-//               <p>{note.description}</p>
-//             </li>
-//           ))}
-//         </ul>
-//       )}
-//     </div>
-//   );
-// }
 
 "use client"
 
 import { useEffect, useState } from "react"
+import axios from "axios"
+import { Pencil } from "lucide-react" // icône crayon
+import { Trash2 } from "lucide-react"
 
 export default function ListeNotes({ refresh }) {
   const [notes, setNotes] = useState([])
   const [isLoading, setIsLoading] = useState(true)
+  const [editingNote, setEditingNote] = useState(null)
+  const [editedTitre, setEditedTitre] = useState("")
+  const [editedDescription, setEditedDescription] = useState("")
 
   const fetchNotes = async () => {
     setIsLoading(true)
     try {
       const token = localStorage.getItem("token")
       const response = await fetch("http://127.0.0.1:8000/api/mes-notes", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       })
       const data = await response.json()
       if (response.ok) {
@@ -80,6 +36,41 @@ export default function ListeNotes({ refresh }) {
   useEffect(() => {
     fetchNotes()
   }, [refresh])
+
+  const handleEdit = (note) => {
+    setEditingNote(note)
+    setEditedTitre(note.titre)
+    setEditedDescription(note.description)
+  }
+
+  const handleUpdate = async () => {
+    try {
+      const token = localStorage.getItem("token")
+      await axios.put(`http://127.0.0.1:8000/api/notes/${editingNote.id}`, {
+        titre: editedTitre,
+        description: editedDescription,
+      }, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      setEditingNote(null)
+      fetchNotes()
+    } catch (error) {
+      alert("Erreur lors de la mise à jour : " + error.message)
+    }
+  }
+
+  const handleDelete = async (noteId) => {
+    try {
+      const token = localStorage.getItem("token")
+      await axios.delete(`http://127.0.0.1:8000/api/notes/${noteId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      fetchNotes()
+    } catch (error) {
+      alert("Erreur lors de la suppression : " + error.message)
+    }
+  }
+
 
   const getCardColor = (index) => {
     const colors = [
@@ -136,24 +127,75 @@ export default function ListeNotes({ refresh }) {
           {notes.map((note, index) => (
             <div
               key={note.id}
-              className={`${getCardColor(index)} border rounded-lg p-3 hover:shadow-md transition-all duration-200 cursor-pointer group relative overflow-hidden`}
+              className={`${getCardColor(index)} border rounded-lg p-3 hover:shadow-md transition-all duration-200 group relative overflow-hidden`}
             >
-              {/* Accent bar */}
               <div className={`absolute top-0 left-0 w-full h-1 ${getAccentColor(index)}`}></div>
 
-              {/* Content */}
-              <div className="mt-1">
-                <h3 className="font-semibold text-gray-800 text-sm mb-2 line-clamp-2 group-hover:text-gray-900">
-                  {note.titre}
-                </h3>
-                <p className="text-gray-600 text-xs line-clamp-3 leading-relaxed">{note.description}</p>
-              </div>
+              {editingNote?.id === note.id ? (
+                <div className="mt-2 space-y-2">
+                  <input
+                    value={editedTitre}
+                    onChange={(e) => setEditedTitre(e.target.value)}
+                    className="w-full text-sm px-2 py-1 border rounded"
+                    placeholder="Titre"
+                  />
+                  <textarea
+                    value={editedDescription}
+                    onChange={(e) => setEditedDescription(e.target.value)}
+                    className="w-full text-sm px-2 py-1 border rounded"
+                    placeholder="Description"
+                  />
+                  <div className="flex justify-between mt-2">
+                    <button
+                      onClick={handleUpdate}
+                      className="text-white bg-green-600 px-2 py-1 text-xs rounded"
+                    >
+                      Valider
+                    </button>
+                    <button
+                      onClick={() => setEditingNote(null)}
+                      className="text-gray-600 text-xs"
+                    >
+                      Annuler
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="mt-1">
+                    <h3 className="font-semibold text-gray-800 text-sm mb-2 line-clamp-2 group-hover:text-gray-900">
+                      {note.titre}
+                    </h3>
+                    <p className="text-gray-600 text-xs line-clamp-3 leading-relaxed">{note.description}</p>
+                  </div>
+                  {/* <div className="flex items-center justify-between mt-3 pt-2 border-t border-gray-200">
+                    <span className="text-xs text-gray-400">#{index + 1}</span>
+                    <span className="text-xs text-gray-400">{note.description.split(" ").length} mots</span>
+                  </div> */}
+                  <div className="flex items-center justify-between mt-3 pt-2 border-t border-gray-200">
+                    <div className="text-xs text-gray-400">#{index + 1}</div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-gray-400">{note.description.split(" ").length} mots</span>
+                      <button
+                        onClick={() => handleDelete(note.id)}
+                        className="p-1 rounded-full hover:bg-red-100 text-red-600"
+                        title="Supprimer"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  </div>
 
-              {/* Footer */}
-              <div className="flex items-center justify-between mt-3 pt-2 border-t border-gray-200">
-                <span className="text-xs text-gray-400">#{index + 1}</span>
-                <span className="text-xs text-gray-400">{note.description.split(" ").length} mots</span>
-              </div>
+                  {/* Bouton avec icône crayon */}
+                  <button
+                    onClick={() => handleEdit(note)}
+                    className="absolute top-2 right-2 p-1 rounded-full hover:bg-blue-100 text-blue-600"
+                    title="Modifier"
+                  >
+                    <Pencil size={16} />
+                  </button>
+                </>
+              )}
             </div>
           ))}
         </div>
@@ -189,3 +231,5 @@ export default function ListeNotes({ refresh }) {
     </div>
   )
 }
+
+

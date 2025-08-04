@@ -3,9 +3,9 @@
 // export default function ChapitreSolutionAqueuse() {
 //   return (
 //     <div className="min-h-screen bg-gradient-to-br from-gray-100 via-green-50 to-white">
- 
+
 //       <div className="flex flex-col md:flex-row min-h-[calc(100vh-64px)]">
-      
+
 //         <main className="flex-1 p-8 overflow-y-auto scrollbar-thin scrollbar-thumb-green-400 scrollbar-track-green-100 transition-all duration-300">
 //           <div className="max-w-6xl mx-auto bg-white bg-opacity-80 backdrop-blur-md rounded-2xl shadow-xl p-10">
 //             <header className="mb-12 text-center">
@@ -108,10 +108,10 @@ import { Link } from "react-router-dom"
 
 const navItems = [
   { title: "Résumé", icon: <FlaskConical size={24} />, path: "/chapitreAqueuse" },
-  { title: "Expérience interactive", icon: <Target size={24} />, path: "/chapitreAqueuse/experience" },
+  { title: "Expérience interactive", icon: <Target size={24} />, path: "/chapitreAqueuse/simulsolution" },
   { title: "Quiz", icon: <Brain size={24} />, path: "/chapitreAqueuse/quizAqueuse" },
   { title: "Exercices", icon: <BookOpen size={24} />, path: "/chapitreAqueuse/coursaqueuse" },
-  { title: "Paramètres", icon: <Settings size={24} />, path: "/parametres" },
+
 ]
 
 export default function ChapitreSolutionAqueuse() {
